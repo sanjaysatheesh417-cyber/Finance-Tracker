@@ -1,6 +1,7 @@
 import './App.css'
 import { useState } from 'react';
 import { useEffect } from 'react';
+import { AuthForm } from './components/AuthForm';
 import { getTransactions, deleteTransaction, updateTransaction, getCategories, deleteCategory } from './api/transactions';
 import {TransactionsList} from './components/TransactionList';
 import { TransactionForm } from './components/TransactionForm';
@@ -8,7 +9,9 @@ import { CategoryForm } from './components/CategoryForm';
 import { MonthlyCategorySummary } from './components/MonthlyCategorySummary';
 import { MonthlyBudgetManager } from './components/MonthlyBudgetManager';
 
+
 export default function App() {
+    const [isLoggedIn, setIsLoggedIn] = useState(Boolean(sessionStorage.getItem('access_token')))
     const [transactions, setTransaction] = useState([])
     const [filterType, setFilterType] = useState("all")
     const [categoryFilter, setCategoryFilter] = useState('all')
@@ -93,6 +96,10 @@ export default function App() {
             return matchesType && matchesCategory
         }
     )
+
+    function handleLogin() {
+        setIsLoggedIn(true)
+    }
     async function handleAdd(newTransaction) {
         setTransaction((current) => [...current, newTransaction])
     }
@@ -142,6 +149,10 @@ export default function App() {
         }
     }
 
+    if (!isLoggedIn) {
+            return <AuthForm onLogin={handleLogin} />
+    }
+    
     return (
         <>
         <CategoryForm onCreated={handleCategoryCreated}/>
