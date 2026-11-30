@@ -94,3 +94,50 @@ def test_update_transaction_category(client):
     )
     assert response.status_code == 200
     assert response.json()["category_id"] == category_id
+
+def create_another_user_token(client):
+    credentials = {
+        "username": "userb",
+        "password": "UserBPassword123!"
+    }
+
+    registration = client.post("/Auth/register", json=credentials)
+    assert registration.status_code == 201
+
+    login = client.post("/Auth/login", json=credentials)
+    assert login.status_code == 200
+
+    return login.json()["access_token"]
+
+def test_user_cannot_access_another_users_transaction(client):
+    created = client.post(
+        "/FinanceTracker/transactions",
+        json={
+            "amount": "300.00",
+            "transaction_date": "2026-11-15",
+            "mode": "debited",
+            "description": "User A transaction",
+            "category_id": None
+        }
+    )
+    assert created.status_code == 201
+    transaction_id = created.json()["id"]
+
+    user_b_token = create_another_user_token(client)
+    user_b_headers = {"Authorization": f"Bearer {user_b_token}"}
+
+    listed = client.get("/FinanceTracker/transactions", headers=user_b_headers)
+    assert listed.status_code == 200
+    assert all(item["id"] != transaction_id for item in listed.json())
+
+    updated = client.patch(
+        f"/FinanceTracker/transactions/{transaction_id}",
+        json={"description": "Trying to change A's transaction"},
+        headers=user_b_headers
+    )
+    assert updated.status_code == 404
+    deleted = client.delete(
+        f"/FinanceTracker/transactions/{transaction_id}",
+        headers=user_b_headers
+    )
+    assert deleted.status_code == 404

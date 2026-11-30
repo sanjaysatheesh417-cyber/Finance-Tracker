@@ -62,3 +62,35 @@ def test_cannot_delete_category_used_by_budget(client):
 def test_delete_missing_category_returns_404(client):
     response = client.delete("/categories/999999")
     assert response.status_code == 404
+
+def test_user_cannot_access_another_users_category(client):
+    created = client.post(
+        "/categories",
+        json={"name":"user-a-private"}
+    )
+    assert created.status_code == 201
+    category_id = created.json()["id"]
+
+    credentials = {
+        "username": "userb",
+        "password": "UserBPassword123!"
+    }
+    registration = client.post("/Auth/register", json=credentials)
+    assert registration.status_code == 201
+
+    login = client.post("/Auth/login", json=credentials)
+    assert login.status_code == 200
+
+    user_b_headers = {"Authorization":f"Bearer {login.json()['access_token']}"}
+
+    listed = client.get("/categories", headers=user_b_headers)
+    assert listed.status_code == 200
+
+    assert all(item["id"] != category_id for item in listed.json())
+
+    deleted = client.delete(
+        f"/categories/{category_id}",
+        headers = user_b_headers
+    )
+    assert deleted.status_code == 404
+    
