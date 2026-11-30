@@ -33,7 +33,11 @@ export default function App() {
     const [monthlySpending, setMonthlySpending] = useState([])
 
     useEffect(() => {
+        if (!isLoggedIn) return
+
         let ignoreResult = false
+        setTransactionsLoading(true)
+        setTransactionsError('')
 
         async function loadTransactions() {
             try {
@@ -59,10 +63,15 @@ export default function App() {
         return ()=>{
             ignoreResult = true
         }
-    }, [])
+    }, [isLoggedIn])
 
     useEffect(()=>{
+        if (!isLoggedIn) return
+
         let ignoreResult = false
+        setCategoriesLoading(true)
+        setCategoriesError('')
+
         async function loadCategories() {
             try {
                 const data = await getCategories()
@@ -83,7 +92,7 @@ export default function App() {
         return () => {
             ignoreResult = true
         }
-    }, [])
+    }, [isLoggedIn])
     
     const transactionToEdit = transactions.find(transaction => transaction.id === editingId) ?? null
     const income = transactions.filter((transaction)=>transaction.mode === 'credited').reduce((total, transaction)=>total+transaction.amount, 0)
@@ -100,6 +109,20 @@ export default function App() {
     function handleLogin() {
         setIsLoggedIn(true)
     }
+
+    function handleLogout(){
+        sessionStorage.removeItem('access_token')
+        setTransaction([])
+        setCategories([])
+        setMonthlySpending([])
+        setEditingId(null)
+        setTransactionsError('')
+        setCategoriesError('')
+        setDeleteError('')
+        setCategoryDeleteError('')
+        setIsLoggedIn(false)
+    }
+
     async function handleAdd(newTransaction) {
         setTransaction((current) => [...current, newTransaction])
     }
@@ -155,6 +178,9 @@ export default function App() {
     
     return (
         <>
+        <button type='button' onClick={handleLogout}>
+            Log out
+        </button>
         <CategoryForm onCreated={handleCategoryCreated}/>
         <section>
             <h2>Categories</h2>
