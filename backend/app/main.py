@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from .database import health_check, engine, Base
+from .database import health_check
 from .core.config import settings
 from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
@@ -14,17 +14,13 @@ from contextlib import asynccontextmanager
 from .core.limiter import limiter
 from .core.logging_config import setup_logging
 import logging
-from sqlalchemy import text
 
 setup_logging(settings.LOG_LEVEL, settings.LOG_JSON_FORMAT)
 logger = logging.getLogger(__name__)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    with engine.begin() as conn:
-        conn.execute(text("SELECT pg_advisory_xact_lock(724001)"))
-        Base.metadata.create_all(bind=conn)
-        logger.info("startup complete environment=%s", settings.ENVIRONMENT)
+    logger.info("startup complete environment=%s", settings.ENVIRONMENT)
     yield
 
 prod = settings.ENVIRONMENT == "production"

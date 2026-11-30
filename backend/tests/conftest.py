@@ -5,6 +5,7 @@ from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 from app.main import app as fastapi_app
 from app.database import Base, get_db
+from app.core.security import create_access_token, hash_password
 import app.models
 
 @pytest.fixture
@@ -27,8 +28,22 @@ def client():
     fastapi_app.dependency_overrides[get_db] = override_get_db
 
     with TestClient(fastapi_app) as test_client:
-        yield test_client
+        db = TestingSessionLocal()
+        user = app.models.User(username="testuser", hashed_password=hash_password("TestPassword123!"))
+        db.add(user)
+        db.commit()
+        db.refresh(user)
 
-    fastapi_app.dependency_overrides.pop(get_db, None)
-    Base.metadata.drop_all(bind=test_engine)
-    test_engine.dispose()
+        token = create_access_token(user.id)
+        db.close()
+
+        try:
+            with TestClient(fastapi_app) as test_client:
+                test_client.headers.update({
+                    "Authorization": f"Bearer {token}"
+                })
+                yield test_client
+        finally:
+            fastapi_app.dependency_overrides.pop(get_db, None)
+            Base.metadata.drop_all(bind = test_engine)
+            test_engine.dispose()
