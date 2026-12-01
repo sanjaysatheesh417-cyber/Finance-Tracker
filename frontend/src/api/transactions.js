@@ -21,6 +21,10 @@ function normalizeTransaction(transaction) {
 }
 
 async function readResponse(response) {
+    if (response.status === 401){
+        sessionStorage.removeItem('access_token')
+        window.dispatchEvent(new Event('auth:logout'))
+    }
     if (!response.ok) {
         let message = `Request failed (${response.status})`
         try{
@@ -57,10 +61,7 @@ export async function deleteTransaction(id) {
         method: 'DELETE',
         headers: authHeaders()
     })
-    if (!response.ok) {
-        throw new Error(`Could not delete transaction (${response.status})`)
-    }
-    return response.json()
+    return readResponse(response)
 }
 
 export async function updateTransaction(id, transaction) {
@@ -69,10 +70,7 @@ export async function updateTransaction(id, transaction) {
         headers: authHeaders(true),
         body: JSON.stringify(transaction)
     })
-    if (!response.ok) {
-        throw new Error(`Could not update transaction (${response.status})`)
-    }
-    const savedTransaction = await response.json()
+    const savedTransaction = await readResponse(response)
     return normalizeTransaction(savedTransaction)
 }
 

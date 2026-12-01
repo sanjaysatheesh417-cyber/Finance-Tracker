@@ -33,6 +33,26 @@ export default function App() {
     const [monthlySpending, setMonthlySpending] = useState([])
 
     useEffect(() => {
+        function handleAuthExpired() {
+            setTransaction([])
+            setCategories([])
+            setMonthlySpending([])
+            setEditingId(null)
+            setTransactionsError('')
+            setCategoriesError('')
+            setDeleteError('')
+            setCategoryDeleteError('')
+            setIsLoggedIn(false)
+        }
+
+        window.addEventListener('auth:logout', handleAuthExpired)
+
+        return () => {
+            window.removeEventListener('auth:logout', handleAuthExpired)
+        }
+    }, [])
+
+    useEffect(() => {
         if (!isLoggedIn) return
 
         let ignoreResult = false
