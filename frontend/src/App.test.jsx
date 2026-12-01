@@ -1,5 +1,5 @@
 import { beforeEach, expect, it, vi } from "vitest";
-import { render, screen } from '@testing-library/react'
+import {act, render, screen } from '@testing-library/react'
 import userEvent from "@testing-library/user-event";
 import App from "./App";
 import { createTransaction, deleteCategory, getBudgets, getCategories, getMonthlyCategorySpending, getTransactions, updateBudget, updateTransaction } from "./api/transactions";
@@ -33,4 +33,15 @@ it('logs out and removes the saved token', async () => {
 
     expect(sessionStorage.getItem('access_token')).toBeNull()
     expect(screen.getByRole('heading', { name: /log in/i })).toBeInTheDocument()
+})
+
+it('returns to the login form when auth:logout is dispatched', () => {
+    sessionStorage.setItem('access_token', 'test-token')
+    render(<App />)
+    act(() => {
+        window.dispatchEvent(new Event('auth:logout'))
+    })
+    expect(
+        screen.getByRole('heading', { name: /log in/i })
+    ).toBeInTheDocument()
 })
