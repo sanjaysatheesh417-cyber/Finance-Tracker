@@ -31,6 +31,7 @@ export default function App() {
         return `${today.getFullYear()}-${month}`
     })
     const [monthlySpending, setMonthlySpending] = useState([])
+    const [reportRefreshKey, setReportRefreshKey] = useState(0)
 
     useEffect(() => {
         function handleAuthExpired() {
@@ -145,6 +146,7 @@ export default function App() {
 
     async function handleAdd(newTransaction) {
         setTransaction((current) => [...current, newTransaction])
+        setReportRefreshKey(key => key + 1)
     }
 
     async function handleUpdate(updatedTransaction) {
@@ -152,6 +154,7 @@ export default function App() {
             transaction => transaction.id === updatedTransaction.id ? updatedTransaction : transaction
         ))
         setEditingId(null)
+        setReportRefreshKey(key => key + 1)
     }
 
     async function handleDelete(id) {
@@ -169,6 +172,7 @@ export default function App() {
         } finally {
             setDeletingId(null)
         }
+        setReportRefreshKey(key => key + 1)
     }
 
     async function handleCategoryCreated(newCategory) {
@@ -229,7 +233,7 @@ export default function App() {
             <p>Expenses: {expenses}</p>
             <p>Balance: {balance}</p>
         </section>
-        <MonthlyCategorySummary selectedMonth={selectedMonth} onMonthChange={setSelectedMonth} onSummaryLoaded={setMonthlySpending}/>
+        <MonthlyCategorySummary selectedMonth={selectedMonth} onMonthChange={setSelectedMonth} onSummaryLoaded={setMonthlySpending} refreshKey={reportRefreshKey}/>
         <MonthlyBudgetManager categories={categories} selectedMonth={selectedMonth} spendingByCategory={monthlySpending}/>
         <select value={filterType} onChange={(e)=>setFilterType(e.target.value)}>
             <option value="all">All</option>

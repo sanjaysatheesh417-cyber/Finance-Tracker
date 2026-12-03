@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { getMonthlyCategorySpending } from "../api/transactions";
 
-export function MonthlyCategorySummary({ selectedMonth, onMonthChange, onSummaryLoaded}) {
+export function MonthlyCategorySummary({ selectedMonth, onMonthChange, onSummaryLoaded, refreshKey}) {
     const [summary, setSummary] = useState([])
     const [isLoading, setIsLoading] = useState(true)
     const [error, setError] = useState('')
@@ -37,7 +37,7 @@ export function MonthlyCategorySummary({ selectedMonth, onMonthChange, onSummary
         return () => {
             ignoreResult = true
         }
-    }, [selectedMonth])
+    }, [selectedMonth, refreshKey])
 
     return (
         <section>

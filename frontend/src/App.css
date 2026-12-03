@@ -1,0 +1,160 @@
+#root {
+    width: min(100% - 2rem, 1000px);
+    margin: 0 auto;
+    padding: 3rem 0 5rem;
+}
+
+h1, h2{
+    margin-top: 0;
+    color: var(--ink);
+    letter-spacing: -0.04em;
+}
+
+h1 {
+    font-size: clamp(2rem, 6vw, 3.5rem);
+}
+
+h2 {
+    margin-bottom: 1rem;
+    font-size: 1.35rem;
+}
+
+p {
+    line-height: 1.6;
+}
+
+#root > section,
+#root > form,
+#root > section + form {
+    margin-bottom: 1.25rem;
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--card);
+    box-shadow: 4px 4px 0 #203c3212;
+}
+
+#root > section:has(h1) {
+    width: min(100%, 440px);
+    margin: 8vh auto;
+    padding: 2rem;
+    border-top: 5px solid var(--accent);
+}
+
+#root > section:has(h1) form {
+    display: grid;
+    gap: 1rem;
+    margin: 1.5rem 0 1rem;
+}
+
+#root > section:has(h1) label {
+    display: grid;
+    gap: 0.4rem;
+}
+
+#root > section:has(h1) > button {
+    width: 100%;
+    border-color: transparent;
+    background: transparent;
+    color: var(--green);
+    text-decoration: underline;
+}
+
+#root > form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+#root > form input,
+#root > form select {
+    flex: 1 1 150px;
+    width: auto;
+}
+
+#root > form textarea {
+    flex: 2 1 220px;
+}
+
+#root > form button {
+    flex: 0 0 auto;
+}
+
+#root > section:not(:has(h1)) {
+    border-left: 4px solid var(--green);
+}
+
+#root > section:not(:has(h1)) p {
+    margin: 0.45rem 0;
+}
+
+#root > button {
+    display: block;
+    margin: 0 0 1.25rem auto;
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+#root > ul {
+    padding: 0;
+    list-style: none;
+}
+
+#root > ul li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--card);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.9rem;
+}
+
+#root > ul li button {
+    min-height: 34px;
+    padding: 0.4rem 0.7rem;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+#root > ul li button:first-of-type {
+    margin-left: auto;
+    background: var(--green);
+    border-color: var(--green);
+}
+
+@media (max-width: 600px) {
+    #root {
+        width: min(100% - 1.25rem, 1000px);
+        padding-top: 1.25rem;
+    }
+
+    #root > section,
+    #root > form,
+    #root > section + form {
+        padding: 1rem;
+    }
+
+    #root > form input,
+    #root > form select,
+    #root > form textarea,
+    #root > form button {
+        flex-basis: 100%;
+    }
+
+    #root > ul li button:first-of-type {
+        margin-left: 0;
+    }
+}
+
+#root > section form {
+    display: grid;
+    gap: 0.75rem;
+}
+
+#root > select + select {
+    margin-top: 0.5rem;
+}
