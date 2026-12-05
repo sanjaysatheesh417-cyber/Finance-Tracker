@@ -29,7 +29,7 @@ copy the contents of .env.example and edit their values with your values.
 
 ## start the application
 open a terminal in the project folder:\
-from the project root, run:\
+from the project root, run:
 ```bash
 docker compose up --build
 ```
