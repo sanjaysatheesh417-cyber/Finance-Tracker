@@ -1,4 +1,5 @@
-const API_BASE_URL = 'http://localhost:8007';
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL || 'http://localhost:8007'
 
 const TRANSACTION_URL = `${API_BASE_URL}/FinanceTracker/transactions`;
 const CATEGORIES_URL = `${API_BASE_URL}/categories`;
