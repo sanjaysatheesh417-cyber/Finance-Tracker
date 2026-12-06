@@ -13,7 +13,7 @@ each type of expense and know a informative summary of expenditure for each cate
 - CSS and HTML for styling
 - vitest for frontend testing
 - Docker for containerisation
-- Vercel for deployment
+- Render, Neon and Vercel for deployment
 
 # Features
 - Adding your daily transactions with its date, category, description and amount.
@@ -58,4 +58,4 @@ frontend is available at "http://localhost:5173" and backend will be available a
 - password: Financetracker#2007
 
 # AI disclosure
-I have used codex for setting up environment for docker and react, i also used it to ask for suggestions, imporvements, necessary tests to be created and to guide me through the project.
+I have used codex for setting up environment for docker and react, i also used it to ask for suggestions, improvements, necessary tests to be created and to guide me through the project and help me with errors during running the program by pasting the contents of terminals and to help me deploy the project while helping me with fixing the errors.
