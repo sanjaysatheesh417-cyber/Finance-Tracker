@@ -3,17 +3,17 @@
 each type of expense and know a informative summary of expenditure for each category every month.*
 
 # Tech Stack
--Python
--FastApi for api
--Pytest for backend testing
--Postgresql for database
--Alembic for database migrations
--Javascript for api fetching
--React & Vite for frontend
--CSS and HTML for styling
--vitest for frontend testing
--Docker for containerisation
--Vercel for deployment
+- Python
+- FastApi for api
+- Pytest for backend testing
+- Postgresql for database
+- Alembic for database migrations
+- Javascript for api fetching
+- React & Vite for frontend
+- CSS and HTML for styling
+- vitest for frontend testing
+- Docker for containerisation
+- Vercel for deployment
 
 # Features
 - Adding your daily transactions with its date, category, description and amount.
