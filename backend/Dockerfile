@@ -11,4 +11,4 @@ COPY app ./app
 
 EXPOSE 8007
 
-CMD [ "uv", "run", "fastapi", "dev", "app/main.py", "--host", "0.0.0.0", "--port", "8007"]
+CMD ["sh", "-c", "exec uv run uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8080}"]

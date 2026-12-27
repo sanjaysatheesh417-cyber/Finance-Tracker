@@ -13,7 +13,7 @@ each type of expense and know a informative summary of expenditure for each cate
 - CSS and HTML for styling
 - vitest for frontend testing
 - Docker for containerisation
-- Render, Neon and Vercel for deployment
+- Railway, Neon and Vercel for deployment
 
 # Features
 - Adding your daily transactions with its date, category, description and amount.
